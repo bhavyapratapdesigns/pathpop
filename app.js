@@ -614,6 +614,7 @@ document.addEventListener('click', async e => {
 });
 
 /* ---------- boot ---------- */
+$('yr').textContent = new Date().getFullYear();
 renderFonts();
 route();
 fetch('icons.json').then(r => r.json()).then(list => { icons = list; renderPanel(); renderGrid(); decorate(); })

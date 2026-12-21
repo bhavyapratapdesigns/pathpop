@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>pathpop.</title>
+<meta name="claude:search" content="pathpop is a free SVG icon library for designers with about 490 popular UI icons and brand logos, including Indian apps like Paytm, PhonePe, Swiggy and Zomato, you can search, filter, recolour, resize and copy or download as SVG or PNG. A studio adds styles, palettes, gradients, shadows and background shapes, and lets you select many icons and export them together as a ZIP or sprite. It also turns typed text into SVG outlines and traces simple logos into vector SVG with a before and after slider. The look is an editorial design tool on light grid paper in ink black and cobalt blue, with a bold sans and tight serif headline.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;
+  --paper:#f3f2ef;--grid:#e3e1dc;--ink:#141414;--soft:#5f5d58;--mute:#8d8a84;
+  --cobalt:#2f45ff;--tint:#d9ddff;--white:#ffffff;--line:#141414;
+  --serif:"DM Serif Display",Georgia,serif;--sans:"Geist",system-ui,sans-serif;--mono:"Geist Mono",ui-monospace,monospace;
+  --navh:84px;--pad:clamp(16px,4vw,32px)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:calc(var(--navh) + 80px)}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+.paper{background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px}
+h1,h2,h3{margin:0;font-weight:400}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:2.5px solid var(--cobalt);outline-offset:2px}
+.wrap{max-width:1320px;margin:0 auto;padding:0 var(--pad)}
+.label{font:500 12px/1.2 var(--mono);color:var(--mute);letter-spacing:.02em}
+
+/* announcement + nav */
+.announce{background:var(--ink);color:var(--paper);text-align:center;font-size:13px;padding:9px 16px}
+.announce a{color:#aab4ff;text-underline-offset:3px}
+.navwrap{position:sticky;top:0;z-index:20;padding:12px var(--pad);max-width:1320px;margin:0 auto}
+.nav{display:flex;align-items:center;gap:12px;background:rgb(243 242 239 / .88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1.5px solid var(--line);border-radius:16px;padding:8px 8px 8px 18px}
+.logo{font:400 32px/1 var(--serif);letter-spacing:-.04em;text-decoration:none;margin-right:auto}
+.logo b{color:var(--cobalt);font-weight:400}
+.tabs{display:flex;gap:2px;background:var(--white);border:1.5px solid var(--line);border-radius:12px;padding:3px;position:relative}
+.tabs a{position:relative;z-index:1;font:600 14px/1 var(--sans);letter-spacing:-.01em;text-decoration:none;padding:0 14px;min-height:40px;display:flex;align-items:center;gap:7px;border-radius:9px;color:var(--soft);transition:color .2s;white-space:nowrap}
+.tabs a svg{width:16px;height:16px;flex:none}
+.tabs a[aria-current=page]{color:var(--white)}
+.tabs .ind{position:absolute;z-index:0;top:3px;bottom:3px;border-radius:9px;background:var(--ink);transition:left .3s cubic-bezier(.3,1.3,.5,1),width .3s cubic-bezier(.3,1.3,.5,1)}
+.tabs a:not([aria-current]):hover{color:var(--ink)}
+@media(max-width:720px){
+  .navwrap{position:static;padding-top:10px;padding-bottom:6px}
+  .nav{flex-wrap:wrap;padding:10px;gap:10px}
+  .logo{font-size:28px;padding-left:6px}
+  .tabs{order:3;width:100%}
+  .tabs a{flex:1;justify-content:center;padding:0 6px;font-size:13px}
+}
+@media(max-width:380px){.tabs a svg{display:none}}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1.5px solid var(--line);background:var(--white);border-radius:12px;padding:0 16px;min-height:44px;font-weight:600;font-size:14px;text-decoration:none;white-space:nowrap;transition:transform .15s,box-shadow .15s,background-color .15s}
+.btn svg{width:17px;height:17px;flex:none}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:2px 2px 0 var(--ink)}
+.btn:active{transform:none;box-shadow:none}
+.btn.dark{background:var(--ink);color:var(--white)}
+.btn.blue{background:var(--cobalt);border-color:var(--cobalt);color:var(--white)}
+.btn:disabled{opacity:.4;cursor:not-allowed;transform:none;box-shadow:none}
+
+/* hero */
+.hero{position:relative;text-align:center;padding-block:clamp(28px,6vw,64px) clamp(24px,4vw,40px)}
+.hero h1{display:flex;flex-direction:column;align-items:center}
+.h-sans{font:800 clamp(34px,6vw,64px)/1.02 var(--sans);letter-spacing:-.05em;position:relative;padding:0 12px;isolation:isolate}
+.h-sans::before{content:"";position:absolute;left:0;right:0;top:38%;bottom:4%;background:var(--tint);z-index:-1}
+.h-serif{font:400 clamp(32px,5.6vw,60px)/1 var(--serif);letter-spacing:-.045em;max-width:14ch}
+.hero p{max-width:44ch;margin:18px auto 0;color:var(--soft);font-size:clamp(15px,1.6vw,17px)}
+.sticker{position:absolute;pointer-events:none;width:56px;height:56px;border:1.5px solid var(--line);border-radius:16px;display:grid;place-items:center;background:var(--white);box-shadow:3px 3px 0 var(--ink)}
+.sticker svg{width:28px;height:28px}
+.st1{left:9%;top:30%;transform:rotate(-9deg)}
+.st2{right:10%;top:18%;transform:rotate(8deg);background:var(--cobalt)}
+.st3{right:16%;bottom:10%;transform:rotate(-6deg);background:var(--tint)}
+.tag{position:absolute;left:6%;bottom:14%;transform:rotate(-4deg);font:500 11px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.05em;background:var(--white);border:1.5px solid var(--line);padding:6px 10px;text-align:left}
+@media(max-width:900px){.st1,.tag{display:none}.st2{right:4%;top:8%}.st3{right:auto;left:4%;top:10%;bottom:auto}}
+@media(max-width:520px){.sticker{width:42px;height:42px;border-radius:12px}.sticker svg{width:20px;height:20px}.st2{top:2%}.st3{top:4%}}
+
+/* library */
+.libbar{position:sticky;top:var(--navh);z-index:10;padding:10px 0}
+.libbar .in{display:flex;gap:10px;align-items:center}
+.search{flex:1;display:flex;align-items:center;gap:10px;border:1.5px solid var(--line);border-radius:14px;padding:0 8px 0 16px;min-height:54px;background:var(--white)}
+.search>svg{flex:none}
+.search input{border:0;background:none;outline:none;width:100%;font-size:16px;min-height:50px}
+.search input::-webkit-search-cancel-button{display:none}
+.search kbd{font:500 12px var(--mono);border:1px solid var(--grid);border-radius:6px;padding:2px 7px;color:var(--mute)}
+.clearq{border:0;background:var(--paper);border-radius:8px;width:36px;height:36px;display:grid;place-items:center;flex:none}
+@media(hover:none){.search kbd{display:none}}
+.fwrap{position:relative}
+.fbtn{min-height:54px;border-radius:14px}
+.badge{background:var(--cobalt);color:#fff;border-radius:999px;font-size:11px;min-width:20px;height:20px;display:inline-grid;place-items:center;padding:0 6px}
+@media(max-width:520px){.fbtn .ft{display:none}.fbtn{padding:0 14px}}
+.panel{position:absolute;right:0;top:calc(100% + 8px);width:min(400px,calc(100vw - 2 * var(--pad)));background:var(--white);border:1.5px solid var(--line);border-radius:16px;padding:18px;box-shadow:5px 5px 0 var(--ink);display:flex;flex-direction:column;gap:18px;z-index:12;max-height:calc(100vh - var(--navh) - 100px);overflow-y:auto}
+@media(max-width:600px){
+  .panel{position:fixed;left:0;right:0;bottom:0;top:auto;width:auto;border-radius:20px 20px 0 0;box-shadow:0 -10px 40px rgb(0 0 0 / .2);max-height:82vh;padding:14px 18px calc(18px + env(safe-area-inset-bottom));z-index:40}
+  .panel::before{content:"";width:40px;height:4px;border-radius:4px;background:var(--grid);align-self:center;flex:none}
+  .pscrim{position:fixed;inset:0;background:rgb(20 20 20 / .35);z-index:39}
+}
+@media(min-width:601px){.pscrim{display:none}}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{border:1.5px solid var(--grid);background:var(--white);border-radius:10px;padding:0 12px;min-height:38px;font-size:13px;font-weight:600;transition:border-color .15s}
+.chip:hover{border-color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--white)}
+.seg{display:inline-flex;border:1.5px solid var(--line);border-radius:12px;overflow:hidden;background:var(--white);margin-top:8px}
+.seg button{border:0;background:none;padding:0 14px;min-height:40px;font-size:13px;font-weight:600}
+.seg button+button{border-left:1.5px solid var(--line)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--white)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:14px;min-height:40px}
+.row>label,.row>span:first-child{color:var(--soft);font-weight:500;white-space:nowrap}
+.row .v{display:flex;align-items:center;gap:10px}
+input[type=range]{width:140px;accent-color:var(--cobalt);height:28px}
+.row output{min-width:34px;text-align:right;font:500 12px var(--mono);color:var(--soft)}
+.swatch{display:flex;gap:6px;align-items:center}
+.swatch button{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--line);padding:0}
+.swatch button[aria-pressed=true]{box-shadow:0 0 0 2px var(--white),0 0 0 4px var(--ink)}
+input[type=color]{width:32px;height:32px;border:1.5px solid var(--line);padding:0;background:none;border-radius:50%;cursor:pointer;overflow:hidden;flex:none}
+input[type=color]::-webkit-color-swatch-wrapper{padding:0}input[type=color]::-webkit-color-swatch{border:0;border-radius:50%}
+input[type=checkbox]{width:22px;height:22px;accent-color:var(--cobalt)}
+.pfoot{display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:1px solid var(--grid);padding-top:14px}
+.linkbtn{background:none;border:0;text-decoration:underline;text-underline-offset:3px;font-weight:600;font-size:14px;min-height:44px;padding:0}
+.status{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:14px;color:var(--soft);min-height:30px}
+.active{display:inline-flex;align-items:center;gap:6px;background:var(--tint);border-radius:999px;padding:2px 3px 2px 12px;color:var(--ink);font-weight:600;font-size:13px}
+.active button{border:0;background:var(--ink);color:var(--white);border-radius:50%;width:24px;height:24px;font-size:12px;line-height:1}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px;padding:8px 0 72px}
+@media(max-width:520px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}}
+.ico{position:relative;background:var(--white);border:1.5px solid var(--grid);border-radius:16px;aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:10px;overflow:hidden;transition:border-color .2s,background-color .25s,color .25s}
+.ico svg{width:var(--sz,32px);height:var(--sz,32px);transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.ico span{font-size:12px;font-weight:500;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;transition:color .25s,transform .3s}
+.ico::after{content:"Open ↗";position:absolute;right:9px;top:8px;font:500 10px/1 var(--mono);color:var(--white);opacity:0;transform:translateY(-4px);transition:opacity .2s,transform .25s}
+@media(hover:hover){
+  .ico:hover{background:var(--cobalt);border-color:var(--cobalt);color:var(--white)!important}
+  .ico:hover svg{transform:scale(1.22)}
+  .ico:hover span{color:var(--white);transform:translateY(2px)}
+  .ico:hover::after{opacity:.85;transform:none}
+  .grid.branded .ico:hover{background:var(--white);border-color:var(--ink);color:inherit!important}
+  .grid.branded .ico:hover span,.grid.branded .ico:hover::after{color:var(--ink)}
+}
+.ico:active svg{transform:scale(.9)}
+.empty{grid-column:1/-1;padding:60px 0;text-align:center;color:var(--soft)}
+.empty strong{display:block;font:400 32px var(--serif);color:var(--ink);margin-bottom:6px}
+
+/* tool pages: one workspace, no boxed cards */
+.phead{display:flex;align-items:end;justify-content:space-between;gap:12px 32px;flex-wrap:wrap;padding:clamp(20px,4vw,44px) 0 clamp(16px,3vw,28px)}
+.phead h1{font:400 clamp(36px,5.5vw,64px)/.95 var(--serif);letter-spacing:-.045em}
+.phead h1 span{font:800 .84em var(--sans);letter-spacing:-.055em}
+.phead h1 span::after{content:"";display:inline-block;width:.2em;height:.2em;border-radius:50%;background:var(--cobalt);margin:0 .08em 0 .04em}
+.phead p{margin:0;color:var(--soft);max-width:44ch;font-size:15px}
+.ws{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);border:1.5px solid var(--line);border-radius:20px;background:var(--white);overflow:hidden;margin-bottom:72px}
+.rail{border-right:1.5px solid var(--line);display:flex;flex-direction:column}
+.grp{padding:16px 20px;display:flex;flex-direction:column;gap:6px}
+.grp+.grp{border-top:1px solid var(--grid)}
+.grp>.label{margin-bottom:4px}
+.rail input[type=range]{width:min(130px,38vw)}
+@media(max-width:900px){
+  .ws{grid-template-columns:minmax(0,1fr)}
+  .ws .rail{order:2;border-right:0;border-top:1.5px solid var(--line)}
+}
+@media(min-width:600px) and (max-width:900px){
+  .rail{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grp:first-child{grid-column:1/-1}
+  .grp:nth-child(2n):not(:last-child){border-right:1px solid var(--grid)}
+}
+textarea{width:100%;background:var(--paper);border:1.5px solid var(--grid);border-radius:12px;padding:12px 14px;font-size:18px;font-weight:600;resize:vertical;min-height:84px;color:var(--ink);transition:border-color .15s}
+textarea:focus{border-color:var(--ink);outline:none}
+.fontlist{display:grid;gap:6px}
+.fontlist button{display:flex;justify-content:space-between;align-items:center;gap:8px;text-align:left;border:1.5px solid var(--grid);background:var(--white);border-radius:12px;padding:8px 12px;min-height:46px;font-size:20px;line-height:1.1}
+.fontlist button small{font:500 11px var(--mono);color:var(--mute)}
+.fontlist button[aria-pressed=true]{border-color:var(--ink);background:var(--paper);box-shadow:inset 3px 0 0 var(--cobalt)}
+.filebtn{display:flex;align-items:center;justify-content:center;gap:8px;border:1.5px dashed var(--mute);border-radius:12px;padding:0 14px;min-height:44px;cursor:pointer;font-weight:600;font-size:14px;color:var(--soft);margin-top:4px;text-align:center}
+.filebtn:hover{border-color:var(--ink);color:var(--ink)}
+
+.canvas{position:relative;display:flex;flex-direction:column;min-height:clamp(360px,60vh,640px);background-color:var(--paper)}
+.canvas .top{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px;flex-wrap:wrap}
+.artboard{flex:1;display:grid;place-items:center;padding:clamp(16px,4vw,48px);overflow:hidden}
+.artboard>svg{max-width:100%;max-height:min(56vh,560px);height:auto}
+.checker{background-image:conic-gradient(#0000000b 25%,#0000 0 50%,#0000000b 0 75%,#0000 0);background-size:18px 18px}
+.dock{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;padding:12px 16px 18px}
+@media(max-width:520px){.dock .btn{flex:1 1 calc(50% - 8px)}.dock .btn.dark{flex-basis:100%}}
+.meta{font:500 12px var(--mono);color:var(--mute)}
+
+/* image compare */
+.dropzone{flex:1;margin:0 16px 16px;border:1.5px dashed var(--mute);border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:30px 16px;cursor:pointer;color:var(--soft);transition:background-color .2s,border-color .2s}
+.dropzone:hover,.dropzone.on{border-color:var(--cobalt);background:rgb(217 221 255 / .6)}
+.dropzone strong{font:400 clamp(28px,4vw,40px)/1 var(--serif);color:var(--ink);letter-spacing:-.03em}
+.dropzone>svg{width:40px;height:40px;color:var(--cobalt)}
+.dropzone .btn{margin-top:8px}
+.cmp{position:relative;width:100%;height:min(56vh,540px);user-select:none;-webkit-user-select:none}
+@media(max-width:600px){.cmp{height:min(48vh,380px)}}
+.cmp>img,.cmp>.svgl,.cmp>.svgl svg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.cmp>.svgl{clip-path:inset(0 0 0 var(--x,50%));background-color:var(--paper);background-image:conic-gradient(#0000000b 25%,#0000 0 50%,#0000000b 0 75%,#0000 0);background-size:18px 18px}
+.cmp .handle{position:absolute;top:0;bottom:0;left:var(--x,50%);width:0;border-left:2px solid var(--cobalt);pointer-events:none}
+.cmp .handle::after{content:"⟷";position:absolute;top:50%;left:-19px;width:36px;height:36px;margin-top:-18px;border-radius:50%;background:var(--cobalt);color:#fff;display:grid;place-items:center;font-size:16px;box-shadow:0 2px 0 var(--ink)}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.cmp .lb{position:absolute;top:0;font:500 11px var(--mono);background:var(--ink);color:#fff;padding:4px 8px;border-radius:6px;pointer-events:none}
+.cmp .lb.l{left:0}.cmp .lb.r{right:0;background:var(--cobalt)}
+.swatches{display:flex;flex-wrap:wrap;gap:10px}
+.swatches label{display:flex;flex-direction:column;align-items:center;font:500 10px var(--mono);color:var(--mute);gap:3px}
+.note{font-size:13px;color:var(--soft);margin:0}
+.bad{color:#d0271d;font-weight:700}
+
+/* studio: a modal with preview + actions always in view */
+.scrim{position:fixed;inset:0;background:rgb(20 20 20 / .45);z-index:30}
+.studio{position:fixed;z-index:31;background:var(--white);border:1.5px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) 380px;overflow:hidden;
+  top:50%;left:50%;width:min(1080px,calc(100% - 48px));height:min(720px,calc(100% - 48px));transform:translate(-50%,-50%);border-radius:22px;box-shadow:8px 8px 0 var(--ink);animation:pop .28s cubic-bezier(.2,.9,.3,1)}
+@keyframes pop{from{opacity:0;transform:translate(-50%,-47%)}}
+.s-view{display:flex;flex-direction:column;min-height:0;border-right:1.5px solid var(--line);background:var(--paper)}
+.s-ctrl{display:flex;flex-direction:column;min-height:0}
+.s-head{display:flex;justify-content:space-between;align-items:start;gap:12px;padding:18px 20px 12px}
+.s-head h2{font:400 clamp(26px,3.4vw,36px)/1 var(--serif);letter-spacing:-.03em}
+.s-head small{display:block;margin-top:8px}
+.s-head .hbtns{display:flex;gap:6px;align-items:center}
+.xbtn{width:44px;height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--white);display:grid;place-items:center;flex:none}
+.s-stage{flex:1;min-height:0;margin:0 20px;border-radius:16px;border:1.5px solid var(--grid);display:grid;place-items:center;overflow:auto;background-color:var(--white)}
+.s-stage>svg{max-width:70%;max-height:70%;width:auto;height:auto}
+.s-stage .multi{display:grid;grid-template-columns:repeat(auto-fill,minmax(72px,1fr));gap:14px;padding:18px;width:100%;align-self:start}
+.s-stage .multi div{aspect-ratio:1;display:grid;place-items:center}
+.s-stage .multi svg{width:100%;height:100%;max-width:64px;max-height:64px}
+.s-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:14px 20px 18px}
+.s-actions .btn{min-height:50px;font-size:15px;padding:0 18px}
+.s-actions .btn.blue{flex:1 1 200px}
+.s-actions .hint{width:100%;font:500 12px var(--mono);color:var(--mute)}
+.s-tabs{display:flex;border-bottom:1.5px solid var(--line);flex:none}
+.s-tabs button{flex:1;border:0;background:none;min-height:52px;font-weight:600;font-size:14px;color:var(--soft);position:relative}
+.s-tabs button+button{border-left:1px solid var(--grid)}
+.s-tabs button[aria-selected=true]{color:var(--ink);background:var(--paper)}
+.s-tabs button[aria-selected=true]::after{content:"";position:absolute;left:14px;right:14px;bottom:-1.5px;height:3px;background:var(--cobalt);border-radius:3px 3px 0 0}
+.s-panes{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain}
+.s-pane{padding:6px 20px 24px}
+.s-pane .grp{padding:14px 0;border-top:1px solid var(--grid);display:flex;flex-direction:column;gap:4px}
+.s-pane .grp:first-child{border-top:0}
+.s-pane .seg{margin-top:4px;align-self:flex-start}
+.s-pane input[type=range]{width:150px}
+.pals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:6px}
+.pals button{display:flex;align-items:center;gap:8px;border:1.5px solid var(--grid);background:var(--white);border-radius:12px;padding:8px 10px;min-height:46px;font-size:13px;font-weight:600;text-align:left}
+.pals button:hover{border-color:var(--ink)}
+.pals i{display:flex}
+.pals i b{width:16px;height:16px;border-radius:50%;border:1px solid rgb(0 0 0 / .15);margin-left:-5px}
+.pals i b:first-child{margin-left:0}
+.s-pane .code{max-height:none;min-height:180px}
+.s-pane .usage{font-size:13px;color:var(--soft);margin:10px 0 0}
+@media(max-width:900px){
+  .studio{top:auto;left:0;right:0;bottom:0;width:auto;height:auto;max-height:94vh;transform:none;border-radius:22px 22px 0 0;border-width:1.5px 0 0;box-shadow:0 -12px 40px rgb(0 0 0 / .25);display:flex;flex-direction:column;animation:rise .3s cubic-bezier(.2,.9,.3,1)}
+  @keyframes rise{from{opacity:0;transform:translateY(40px)}}
+  .s-view,.s-ctrl{display:contents}
+  .s-head{order:1;padding:14px 16px 10px}
+  .s-stage{order:2;flex:none;height:clamp(150px,26vh,240px);margin:0 16px}
+  .s-tabs{order:3;margin-top:12px;border-top:1.5px solid var(--line)}
+  .s-panes{order:4;flex:1 1 auto;min-height:120px}
+  .s-pane{padding:4px 16px 16px}
+  .s-actions{order:5;border-top:1.5px solid var(--line);background:var(--white);padding:10px 16px calc(12px + env(safe-area-inset-bottom))}
+  .s-actions .btn{flex:1 1 calc(33% - 8px);padding:0 8px;font-size:14px;min-height:48px}
+  .s-actions .btn.blue{flex-basis:100%}
+  .s-actions .hint{display:none}
+}
+.code{background:var(--ink);color:#e8e8e8;border-radius:12px;padding:14px;font:12px/1.55 var(--mono);max-height:150px;overflow:auto;white-space:pre-wrap;word-break:break-all;margin:0}
+
+/* selection mode */
+.grid.selecting .ico::before{content:"";position:absolute;left:9px;top:9px;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--mute);background:var(--white);display:grid;place-items:center;font:700 12px/1 var(--sans);color:#fff}
+.grid.selecting .ico[aria-pressed=true]{border-color:var(--cobalt);box-shadow:inset 0 0 0 1.5px var(--cobalt)}
+.grid.selecting .ico[aria-pressed=true]::before{content:"✓";background:var(--cobalt);border-color:var(--cobalt)}
+.grid.selecting .ico::after{display:none}
+.selbar{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:25;background:var(--ink);color:#fff;border-radius:18px;padding:8px 8px 8px 18px;display:flex;align-items:center;gap:8px;box-shadow:0 12px 40px rgb(0 0 0 / .3);width:max-content;max-width:calc(100% - 24px);animation:up .25s ease-out}
+@keyframes up{from{opacity:0;transform:translate(-50%,16px)}}
+.selbar b{font-weight:700;white-space:nowrap;margin-right:4px}
+.selbar .lk{background:none;border:0;color:#cfd4ff;font-weight:600;font-size:14px;min-height:44px;padding:0 8px;white-space:nowrap}
+.selbar .btn{border-color:var(--cobalt)}
+@media(max-width:600px){.selbar{left:0;right:0;transform:none;width:auto;max-width:none;bottom:0;border-radius:18px 18px 0 0;padding:10px 12px calc(10px + env(safe-area-inset-bottom));flex-wrap:wrap;animation:none}.selbar b{flex:1}.selbar .btn{flex-basis:100%}}
+.selbtn[aria-pressed=true]{background:var(--ink);color:#fff}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 20px;border-radius:12px;font-size:14px;font-weight:600;z-index:50;max-width:calc(100% - 32px)}
+
+footer{background:var(--ink);color:#e8e8e8;padding:clamp(36px,6vw,56px) 0 32px}
+footer .big{font:400 clamp(64px,15vw,190px)/.82 var(--serif);letter-spacing:-.06em;margin:0 0 28px;color:var(--white)}
+footer .big b{color:var(--cobalt);font-weight:400}
+footer .cols{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;font-size:14px}
+footer p{margin:4px 0;opacity:.75;max-width:62ch}
+footer p.big{opacity:1;max-width:none}
+footer nav{display:flex;gap:18px;flex-wrap:wrap}
+footer nav a{min-height:44px;display:flex;align-items:center;text-underline-offset:4px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="announce">480+ free SVG icons, a customisation studio, and text and logo tracing. <a href="#text">Try Text to SVG</a></div>
+
+<div class="paper">
+  <div class="navwrap" id="navwrap">
+    <div class="nav">
+      <a class="logo" href="#icons" aria-label="pathpop home">pathpop<b>.</b></a>
+      <nav class="tabs" id="tabs" aria-label="Main">
+        <span class="ind" id="ind" aria-hidden="true"></span>
+        <a href="#icons" data-v="icons"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Icons</a>
+        <a href="#text" data-v="text"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V4h16v3M9 20h6M12 4v16"/></svg>Text to SVG</a>
+        <a href="#image" data-v="image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg>Image to SVG</a>
+      </nav>
+    </div>
+  </div>
+
+  <!-- ICONS -->
+  <section class="view" id="v-icons">
+    <div class="wrap hero">
+      <div class="sticker st1" data-st="pen-tool"></div>
+      <div class="sticker st2" data-st="sparkles" data-c="#ffffff"></div>
+      <div class="sticker st3" data-st="heart"></div>
+      <div class="tag">Copy. Paste.<br>Ship it.</div>
+      <h1>
+        <span class="h-sans">the icon shelf</span>
+        <span class="h-serif">for designers who like it simple</span>
+      </h1>
+      <p>Popular icons and brand logos. Pick a colour, pick a size, copy the SVG.</p>
+    </div>
+
+    <div class="wrap" id="library">
+      <div class="libbar">
+        <div class="in">
+          <label class="search">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input id="q" type="search" placeholder="Search icons, e.g. home" autocomplete="off" aria-label="Search icons">
+            <kbd>/</kbd>
+            <button class="clearq" id="clearq" type="button" aria-label="Clear search" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+          </label>
+          <button class="btn fbtn selbtn" id="selMode" type="button" aria-pressed="false" title="Select several icons and customise them together"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="m8 12 3 3 5-6"/></svg><span class="ft">Select</span></button>
+          <div class="fwrap">
+            <button class="btn fbtn" id="fOpen" type="button" aria-expanded="false" aria-controls="fPanel" aria-label="Filters">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h10M4 12h4M12 12h8M4 18h12"/><circle cx="17" cy="6" r="2.2"/><circle cx="10" cy="12" r="2.2"/><circle cx="18.5" cy="18" r="2.2"/></svg>
+              <span class="ft">Filters</span><span class="badge" id="fBadge" hidden></span>
+            </button>
+            <div class="pscrim" id="pScrim" hidden></div>
+            <div class="panel" id="fPanel" hidden role="dialog" aria-label="Filters and style">
+              <div><div class="label">Show</div>
+                <div class="seg" id="fType"><button type="button" data-t="all" aria-pressed="true">Everything</button><button type="button" data-t="ui" aria-pressed="false">UI icons</button><button type="button" data-t="brand" aria-pressed="false">Logos</button></div></div>
+              <div><div class="label">Category</div><div class="chips" id="chips"></div></div>
+              <div>
+                <div class="label">Style</div>
+                <div class="row"><span>Colour</span><span class="swatch" id="fSw"></span></div>
+                <div class="row"><label for="gSize">Preview size</label><span class="v"><input id="gSize" type="range" min="16" max="56" value="32"><output id="gSizeO">32</output></span></div>
+                <div class="row"><label for="gStroke">Stroke</label><span class="v"><input id="gStroke" type="range" min="0.5" max="3" step="0.25" value="2"><output id="gStrokeO">2</output></span></div>
+                <div class="row"><label for="gBrand">Logos in brand colours</label><span class="v"><input id="gBrand" type="checkbox"></span></div>
+              </div>
+              <div class="pfoot"><button class="linkbtn" id="fReset" type="button">Reset all</button><button class="btn dark" id="fDone" type="button">Show icons</button></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="status"><span id="count"></span><span id="actives"></span></div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <!-- TEXT TO SVG -->
+  <section class="view" id="v-text" hidden>
+    <div class="wrap">
+      <div class="phead">
+        <h1><span>type</span> into vector</h1>
+        <p>Letters become real paths, so your wordmark looks the same everywhere, even without the font installed.</p>
+      </div>
+      <div class="ws">
+        <div class="rail">
+          <div class="grp"><label class="label" for="tText">Your text</label><textarea id="tText">Hello SVG</textarea></div>
+          <div class="grp"><span class="label">Typeface</span><div class="fontlist" id="tFonts"></div>
+            <label class="filebtn">＋ Upload a font (.ttf, .otf, .woff)<input id="tFontFile" type="file" accept=".ttf,.otf,.woff" hidden></label></div>
+          <div class="grp"><span class="label">Shape</span>
+            <div class="row"><label for="tSize">Size</label><span class="v"><input id="tSize" type="range" min="24" max="240" value="120"><output id="tSizeO">120</output></span></div>
+            <div class="row"><label for="tSpace">Letter spacing</label><span class="v"><input id="tSpace" type="range" min="-0.1" max="0.5" step="0.01" value="0"><output id="tSpaceO">0</output></span></div>
+            <div class="row"><label for="tLine">Line height</label><span class="v"><input id="tLine" type="range" min="0.8" max="2" step="0.05" value="1.15"><output id="tLineO">1.15</output></span></div>
+          </div>
+          <div class="grp"><span class="label">Colour</span>
+            <div class="row"><label for="tFill">Fill</label><span class="v"><input id="tFill" type="color" value="#2f45ff"></span></div>
+            <div class="row"><label for="tStroke">Outline</label><span class="v"><input id="tStroke" type="color" value="#141414"></span></div>
+            <div class="row"><label for="tStrokeW">Outline width</label><span class="v"><input id="tStrokeW" type="range" min="0" max="12" step="0.5" value="0"><output id="tStrokeWO">0</output></span></div>
+          </div>
+        </div>
+        <div class="canvas checker">
+          <div class="top">
+            <div class="seg" id="tAlign" style="margin:0"><button type="button" data-a="start" aria-pressed="true">Left</button><button type="button" data-a="middle" aria-pressed="false">Centre</button><button type="button" data-a="end" aria-pressed="false">Right</button></div>
+            <span class="meta" id="tMeta"></span>
+          </div>
+          <div class="artboard" id="tStage"></div>
+          <div class="dock">
+            <button class="btn dark" type="button" data-act="copy" data-src="text">Copy SVG</button>
+            <button class="btn" type="button" data-act="svg" data-src="text">Download SVG</button>
+            <button class="btn" type="button" data-act="png" data-src="text">Download PNG</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- IMAGE TO SVG -->
+  <section class="view" id="v-image" hidden>
+    <div class="wrap">
+      <div class="phead">
+        <h1><span>trace</span> a logo</h1>
+        <p>For flat images with a few solid colours: logos, icons, stickers, line art. Photos and 3D renders won't trace cleanly.</p>
+      </div>
+      <div class="ws">
+        <div class="rail">
+          <div class="grp"><span class="label">Preset</span>
+            <div class="seg" id="iPreset" style="margin:0;align-self:flex-start">
+              <button type="button" data-p="logo" aria-pressed="true">Logo</button>
+              <button type="button" data-p="bw" aria-pressed="false">Mono</button>
+              <button type="button" data-p="detail" aria-pressed="false">Detailed</button>
+            </div></div>
+          <div class="grp"><span class="label">Tracing</span>
+            <div class="row"><label for="iColors">Colours</label><span class="v"><input id="iColors" type="range" min="2" max="24" value="6"><output id="iColorsO">6</output></span></div>
+            <div class="row"><label for="iDetail">Detail</label><span class="v"><input id="iDetail" type="range" min="1" max="10" value="6"><output id="iDetailO">6</output></span></div>
+            <div class="row"><label for="iSpeck">Ignore specks</label><span class="v"><input id="iSpeck" type="range" min="0" max="40" value="8"><output id="iSpeckO">8</output></span></div>
+            <div class="row"><label for="iBlur">Smooth input</label><span class="v"><input id="iBlur" type="range" min="0" max="5" value="0"><output id="iBlurO">0</output></span></div>
+            <div class="row"><label for="iBg">Remove background</label><span class="v"><input id="iBg" type="checkbox" checked></span></div>
+          </div>
+          <div class="grp"><span class="label">Recolour</span>
+            <div class="swatches" id="iSwatches"><span class="note">Colours show up after tracing.</span></div></div>
+        </div>
+        <div class="canvas checker">
+          <div class="top">
+            <span class="meta" id="iMeta">Drop a logo to begin</span>
+            <button class="btn" type="button" id="iReplace" hidden>Replace image</button>
+          </div>
+          <div class="dropzone" id="iDrop" tabindex="0" role="button" aria-label="Choose an image to trace">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 8l5-5 5 5M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/></svg>
+            <strong>Drop a logo here</strong>
+            <span>or tap to choose a PNG, JPG or WebP</span>
+            <button class="btn blue" type="button" id="iSample">Try a sample logo</button>
+          </div>
+          <input id="iFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
+          <div class="artboard" id="iWork" hidden>
+            <div class="cmp" id="iCmp">
+              <img id="iImg" alt="Original image">
+              <div class="svgl" id="iStage"></div>
+              <span class="lb l">Original</span><span class="lb r">SVG</span>
+              <div class="handle"></div>
+              <input type="range" id="iSlide" min="0" max="100" value="50" aria-label="Compare original and SVG">
+            </div>
+          </div>
+          <div class="dock" id="iDock" hidden>
+            <button class="btn dark" type="button" data-act="copy" data-src="image">Copy SVG</button>
+            <button class="btn" type="button" data-act="svg" data-src="image">Download SVG</button>
+            <button class="btn" type="button" data-act="png" data-src="image">Download PNG</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <div class="wrap">
+    <p class="big">pathpop<b>.</b></p>
+    <div class="cols">
+      <div>
+        <p>UI icons from <a href="https://lucide.dev">Lucide</a> (ISC). Brand logos from <a href="https://simpleicons.org">Simple Icons</a> (CC0); the brands are trademarks of their owners, so follow each brand's guidelines.</p>
+        <p>Tracing by ImageTracer (public domain). Text outlines by opentype.js (MIT), fonts from Fontsource (OFL).</p>
+      </div>
+      <nav aria-label="Footer"><a href="#icons">Icons</a><a href="#text">Text to SVG</a><a href="#image">Image to SVG</a></nav>
+    </div>
+  </div>
+</footer>
+
+<div class="scrim" id="scrim" hidden></div>
+<aside class="studio" id="drawer" hidden role="dialog" aria-modal="true" aria-labelledby="dName">
+  <div class="s-view">
+    <div class="s-head">
+      <div><h2 id="dName"></h2><small class="label" id="dCat"></small></div>
+      <div class="hbtns"><button class="linkbtn" id="dReset" type="button">Reset</button>
+      <button class="xbtn" id="dClose" type="button" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+    </div>
+    <div class="s-stage checker" id="dStage"></div>
+    <div class="s-actions" id="dActions"></div>
+  </div>
+  <div class="s-ctrl">
+    <div class="s-tabs" role="tablist" id="dTabs">
+      <button type="button" role="tab" data-tab="style" aria-selected="true">Style</button>
+      <button type="button" role="tab" data-tab="colour" aria-selected="false">Colour</button>
+      <button type="button" role="tab" data-tab="effects" aria-selected="false">Effects</button>
+      <button type="button" role="tab" data-tab="code" aria-selected="false">Code</button>
+    </div>
+    <div class="s-panes" id="dPanes">
+      <div class="s-pane" data-pane="style">
+        <div class="grp"><span class="label">Style</span>
+          <div class="seg" data-k="style"><button type="button" data-v="outline">Outline</button><button type="button" data-v="filled">Filled</button><button type="button" data-v="duotone">Duotone</button></div></div>
+        <div class="grp"><span class="label">Corners and ends</span>
+          <div class="seg" data-k="corners"><button type="button" data-v="round">Rounded</button><button type="button" data-v="sharp">Sharp</button></div></div>
+        <div class="grp"><span class="label">Shape</span>
+          <div class="row"><label for="sStroke">Stroke width</label><span class="v"><input id="sStroke" data-k="stroke" type="range" min="0.5" max="4" step="0.25"><output data-o="stroke"></output></span></div>
+          <div class="row"><label for="sOpacity">Opacity</label><span class="v"><input id="sOpacity" data-k="opacity" type="range" min="10" max="100" step="5"><output data-o="opacity"></output></span></div>
+          <div class="row"><label for="sSize">Export size (px)</label><span class="v"><input id="sSize" data-k="size" type="range" min="16" max="1024" step="8"><output data-o="size"></output></span></div>
+        </div>
+      </div>
+      <div class="s-pane" data-pane="colour" hidden>
+        <div class="grp"><span class="label">One-click palettes</span><div class="pals" id="dPals"></div></div>
+        <div class="grp"><span class="label">Colours</span>
+          <div class="row"><label for="sC1">Main colour</label><span class="v"><input id="sC1" data-k="c1" type="color"></span></div>
+          <div class="row"><label for="sC2">Second colour</label><span class="v"><input id="sC2" data-k="c2" type="color"></span></div>
+          <div class="row" id="dBrandRow"><label for="sBrand">Use brand colours</label><span class="v"><input id="sBrand" data-k="brandCol" type="checkbox"></span></div>
+        </div>
+        <div class="grp"><span class="label">Gradient (main → second)</span>
+          <div class="row"><label for="sGrad">Gradient</label><span class="v"><input id="sGrad" data-k="grad" type="checkbox"></span></div>
+          <div class="row"><label for="sAngle">Angle</label><span class="v"><input id="sAngle" data-k="angle" type="range" min="0" max="360" step="15"><output data-o="angle"></output></span></div>
+        </div>
+      </div>
+      <div class="s-pane" data-pane="effects" hidden>
+        <div class="grp"><span class="label">Background shape</span>
+          <div class="seg" data-k="bg"><button type="button" data-v="none">None</button><button type="button" data-v="square">Square</button><button type="button" data-v="rounded">Rounded</button><button type="button" data-v="circle">Circle</button></div>
+          <div class="row"><label for="sBgc">Background colour</label><span class="v"><input id="sBgc" data-k="bgc" type="color"></span></div>
+          <div class="row"><label for="sPad">Padding</label><span class="v"><input id="sPad" data-k="pad" type="range" min="1" max="12" step="0.5"><output data-o="pad"></output></span></div>
+        </div>
+        <div class="grp"><span class="label">Shadow</span>
+          <div class="row"><label for="sShadow">Drop shadow</label><span class="v"><input id="sShadow" data-k="shadow" type="checkbox"></span></div>
+          <div class="row"><label for="sSy">Distance</label><span class="v"><input id="sSy" data-k="sy" type="range" min="0" max="4" step="0.25"><output data-o="sy"></output></span></div>
+          <div class="row"><label for="sBlur">Blur</label><span class="v"><input id="sBlur" data-k="blur" type="range" min="0" max="4" step="0.25"><output data-o="blur"></output></span></div>
+          <div class="row"><label for="sSo">Strength</label><span class="v"><input id="sSo" data-k="so" type="range" min="5" max="100" step="5"><output data-o="so"></output></span></div>
+          <div class="row"><label for="sSc">Shadow colour</label><span class="v"><input id="sSc" data-k="sc" type="color"></span></div>
+        </div>
+      </div>
+      <div class="s-pane" data-pane="code" hidden>
+        <div class="grp"><span class="label">Format</span>
+          <div class="seg" id="dFmt"></div></div>
+        <pre class="code" id="dCode"></pre>
+        <p class="usage" id="dUsage"></p>
+        <div class="btns" style="margin-top:12px"><button class="btn dark" type="button" id="dCopyCode">Copy code</button></div>
+      </div>
+    </div>
+  </div>
+</aside>
+<div class="selbar" id="selbar" hidden>
+  <b id="selN">0 selected</b>
+  <button class="lk" type="button" id="selAll">Select all shown</button>
+  <button class="lk" type="button" id="selClear">Clear</button>
+  <button class="btn blue" type="button" id="selGo" disabled>Customise together</button>
+</div>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script src="opentype.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
